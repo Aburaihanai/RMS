@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="container-fluid mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h4>{{ subject.name }} - {{ class_obj.name }}</h4>
+            <small class="text-muted">Enter scores below. Auto-saves on click.</small>
+        </div>
+        
+        <form method="get" class="d-flex">
+            <select name="assessment_type" class="form-select me-2" onchange="this.form.submit()">
+                <option value="">-- Select Assessment Type --</option>
+                {% for type in assessment_types %}
+                <option value="{{ type.id }}" {% if selected_type.id == type.id %}selected{% endif %}>
+                    {{ type.name }} (Max: 20) </option>
+                {% endfor %}
+            </select>
+        </form>
+    </div>
+
+    {% if selected_type and formset %}
+    <form method="post">
+        {% csrf_token %}
+        {{ formset.management_form }}
+        
+        <div class="card shadow">
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover table-bordered mb-0 align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 5%">#</th>
+                                <th style="width: 30%">Student Name</th>
+                                <th style="width: 15%">Admission No</th>
+                                <th style="width: 20%">Score / Max</th>
+                                <th style="width: 15%">Percentage</th>
+                                <th style="width: 15%">Grade</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for form in formset %}
+                            <tr>
+                                <td>{{ forloop.counter }}</td>
+                                <td>
+                                    <strong>{{ form.instance.enrollment.student.user.get_full_name }}</strong>
+                                    {% for hidden in form.hidden_fields %}
+                                        {{ hidden }}
+                                    {% endfor %}
+                                </td>
+                                <td>{{ form.instance.enrollment.student.admission_number }}</td>
+                                <td>
+                                    <div class="input-group">
+                                        {{ form.score }}
+                                        <span class="input-group-text">/ {{ form.instance.maximum_score|floatform:0 }}</span>
+                                    </div>
+                                    {% if form.score.errors %}
+                                        <div class="text-danger small">{{ form.score.errors.0 }}</div>
+                                    {% endif %}
+                                </td>
+                                <td class="text-center fw-bold text-primary">
+                                    <span class="calc-percent">{{ form.instance.percentage|floatform:1 }}</span>%
+                                </td>
+                                <td>-</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="card-footer text-end">
+                <a href="{% url 'assessment:dashboard' %}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-success">
+                    <i class="fas fa-save"></i> Save Grades
+                </button>
+            </div>
+        </div>
+    </form>
+    {% elif not selected_type %}
+    <div class="alert alert-warning text-center py-5">
+        <h5>Please select an Assessment Type above to start grading.</h5>
+    </div>
+    {% else %}
+    <div class="alert alert-info">No students enrolled in this subject.</div>
+    {% endif %}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const inputs = document.querySelectorAll('.score-input');
+    
+    inputs.forEach(input => {
+        input.addEventListener('input', function() {
+            const row = this.closest('tr');
+            const maxScore = parseFloat(row.querySelector('input[name$="maximum_score"]').value);
+            const val = parseFloat(this.value);
+            
+            // Validate Max
+            if (val > maxScore) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+            
+            // Update Percentage UI
+            const percentSpan = row.querySelector('.calc-percent');
+            if (!isNaN(val) && maxScore > 0) {
+                const p = (val / maxScore) * 100;
+                percentSpan.textContent = p.toFixed(1);
+            } else {
+                percentSpan.textContent = '0.0';
+            }
+        });
+    });
+});
+</script>
+{% endblock %}

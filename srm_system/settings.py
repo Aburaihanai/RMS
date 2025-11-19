@@ -33,6 +33,7 @@ INSTALLED_APPS = [
     'apps.academic',
     'apps.assessment',
     'apps.results',
+    'mathfilters',
 ]
 
 CKEDITOR_UPLOAD_PATH = "ckeditor_uploads/"

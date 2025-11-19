@@ -56,3 +56,28 @@ def profile_view(request):
         form = UserProfileForm(instance=profile)
     
     return render(request, 'accounts/profile.html', {'form': form})
+
+@login_required
+def profile(request):
+    """User profile view"""
+    return render(request, 'accounts/profile.html', {
+        'user': request.user
+    })
+
+@login_required
+def profile_update(request):
+    """Update user profile"""
+    if request.method == 'POST':
+        user = request.user
+        user.first_name = request.POST.get('first_name', user.first_name)
+        user.last_name = request.POST.get('last_name', user.last_name)
+        user.email = request.POST.get('email', user.email)
+        user.phone_number = request.POST.get('phone_number', user.phone_number)
+        user.save()
+        
+        messages.success(request, 'Profile updated successfully!')
+        return redirect('accounts:profile')
+    
+    return render(request, 'accounts/profile_update.html', {
+        'user': request.user
+    })

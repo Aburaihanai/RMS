@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2><i class="fas fa-chalkboard-teacher"></i> Teacher Assessment Dashboard</h2>
+    <hr>
+    
+    <div class="row">
+        {% for item in assigned_subjects %}
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm h-100 border-left-primary">
+                <div class="card-body">
+                    <h5 class="card-title font-weight-bold">{{ item.subject__name }}</h5>
+                    <p class="card-text text-muted">{{ item.class_enrolled__name }}</p>
+                    <a href="{% url 'assessment:grade_entry' item.class_enrolled__id item.subject__id %}" 
+                       class="btn btn-primary btn-sm">
+                       <i class="fas fa-edit"></i> Enter Grades
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-info">
+                No classes assigned to you yet. Please contact the admin.
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
