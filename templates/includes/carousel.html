@@ -1,0 +1,61 @@
+<div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    {% if carousel_slides %}
+    <div class="carousel-indicators">
+        {% for slide in carousel_slides %}
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="{{ forloop.counter0 }}" 
+                {% if forloop.first %}class="active"{% endif %}></button>
+        {% endfor %}
+    </div>
+    
+    <div class="carousel-inner">
+        {% for slide in carousel_slides %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            {% if slide.image and slide.image.url %}
+                <img src="{{ slide.image.url }}" class="d-block w-100 carousel-image" alt="{{ slide.title }}">
+            {% else %}
+                <div class="d-block w-100 carousel-image default-carousel-image" 
+                     style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));">
+                    <div class="d-flex align-items-center justify-content-center h-100">
+                        <div class="text-white text-center">
+                            <i class="fas fa-image fa-4x mb-3 opacity-50"></i>
+                            <h4>{{ slide.title }}</h4>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            <div class="carousel-caption">
+                <h2 class="carousel-title animate__animated animate__fadeInDown">{{ slide.title }}</h2>
+                <p class="carousel-description animate__animated animate__fadeInUp">{{ slide.description }}</p>
+                {% if slide.button_text %}
+                <a href="{{ slide.button_link }}" class="btn btn-primary btn-lg mt-3 animate__animated animate__fadeInUp">
+                    {{ slide.button_text }}
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+    {% else %}
+    <!-- Default carousel when no slides exist -->
+    <div class="carousel-inner">
+        <div class="carousel-item active">
+            <div class="carousel-image default-carousel" style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); height: 600px;">
+                <div class="carousel-caption">
+                    <h2 class="carousel-title">Welcome to Our School</h2>
+                    <p class="carousel-description">Comprehensive Student Results Management System</p>
+                    <a href="/admin/" class="btn btn-primary btn-lg mt-3">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>

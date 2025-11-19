@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Galleries - {{ website_settings.school_name }}{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="section-title">School Galleries</h1>
+            <p class="lead text-muted">Explore our school activities and events</p>
+        </div>
+
+        <div class="row">
+            {% for gallery in galleries %}
+            <div class="col-lg-4 col-md-6 mb-4 fade-in">
+                <div class="gallery-card card h-100">
+                    <div class="gallery-image position-relative">
+                        {% with gallery.images.first as first_image %}
+                            {% if first_image and first_image.image and first_image.image.url %}
+                                <img src="{{ first_image.image.url }}" class="card-img-top" alt="{{ gallery.name }}" style="height: 250px; object-fit: cover;">
+                            {% else %}
+                                <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 250px;">
+                                    <i class="fas fa-images fa-3x text-muted"></i>
+                                </div>
+                            {% endif %}
+                        {% endwith %}
+                        <div class="gallery-overlay position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center">
+                            <div class="text-center text-white">
+                                <h5 class="mb-2">{{ gallery.name }}</h5>
+                                <p class="mb-0">{{ gallery.images.count }} photos</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <p class="card-text">{{ gallery.description|truncatewords:20 }}</p>
+                    </div>
+                    <div class="card-footer bg-transparent">
+                        <a href="{% url 'gallery_detail' gallery.id %}" class="btn btn-primary w-100">
+                            View Gallery
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center text-muted py-5">
+                <i class="fas fa-images fa-3x mb-3"></i>
+                <p>No galleries available yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

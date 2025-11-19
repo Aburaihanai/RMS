@@ -1,0 +1,191 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block extrastyle %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+<style>
+.dashboard {
+    padding: 20px;
+}
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    border-left: 4px solid #3498db;
+}
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #3498db;
+    margin-bottom: 0.5rem;
+}
+.stat-label {
+    color: #666;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.recent-activity {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+.activity-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+}
+.activity-item:last-child {
+    border-bottom: none;
+}
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #3498db;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 0.8rem;
+}
+.activity-content {
+    flex: 1;
+}
+.activity-title {
+    font-weight: 600;
+    margin-bottom: 0.2rem;
+}
+.activity-time {
+    color: #666;
+    font-size: 0.8rem;
+}
+.quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+.action-btn {
+    display: block;
+    padding: 15px;
+    background: #3498db;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+.action-btn:hover {
+    background: #2980b9;
+    color: white;
+}
+.badge {
+    font-size: 0.7rem;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>CMS Dashboard</h1>
+    
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_slides }}</div>
+            <div class="stat-label">Total Slides</div>
+            <small>{{ active_slides }} active</small>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ total_galleries }}</div>
+            <div class="stat-label">Galleries</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ total_images }}</div>
+            <div class="stat-label">Total Images</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ active_announcements }}</div>
+            <div class="stat-label">Active Announcements</div>
+        </div>
+    </div>
+
+    <div class="recent-activity">
+        <h3>Recent Activity</h3>
+        
+        <h4>Latest Slides</h4>
+        {% for slide in recent_slides %}
+        <div class="activity-item">
+            <div class="activity-icon">
+                <i class="fas fa-image"></i>
+            </div>
+            <div class="activity-content">
+                <div class="activity-title">{{ slide.title }}</div>
+                <div class="activity-time">{{ slide.created_at|date:"M d, Y" }}</div>
+            </div>
+            <div class="activity-status">
+                {% if slide.is_active %}
+                <span class="badge bg-success">Active</span>
+                {% else %}
+                <span class="badge bg-secondary">Inactive</span>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No slides created yet.</p>
+        {% endfor %}
+
+        <h4 class="mt-4">Latest Announcements</h4>
+        {% for announcement in recent_announcements %}
+        <div class="activity-item">
+            <div class="activity-icon">
+                <i class="fas fa-bullhorn"></i>
+            </div>
+            <div class="activity-content">
+                <div class="activity-title">{{ announcement.title }}</div>
+                <div class="activity-time">
+                    {{ announcement.start_date|date:"M d, Y" }} - {{ announcement.end_date|date:"M d, Y" }}
+                </div>
+            </div>
+            <div class="activity-status">
+                {% if announcement.is_active %}
+                <span class="badge bg-success">Active</span>
+                {% else %}
+                <span class="badge bg-secondary">Inactive</span>
+                {% endif %}
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted">No announcements created yet.</p>
+        {% endfor %}
+    </div>
+
+    <div class="quick-actions">
+        <a href="/admin/website/carouselslide/add/" class="action-btn">
+            <i class="fas fa-plus me-2"></i>Add New Slide
+        </a>
+        <a href="/admin/website/announcement/add/" class="action-btn">
+            <i class="fas fa-bullhorn me-2"></i>Create Announcement
+        </a>
+        <a href="/admin/website/gallery/add/" class="action-btn">
+            <i class="fas fa-images me-2"></i>Create Gallery
+        </a>
+        <a href="/admin/website/pagecontent/add/" class="action-btn">
+            <i class="fas fa-file-alt me-2"></i>Add Page Content
+        </a>
+    </div>
+</div>
+{% endblock %}

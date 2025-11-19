@@ -1,0 +1,25 @@
+{% if announcements %}
+<div class="announcements-section bg-warning bg-opacity-10 border-start border-warning border-4">
+    <div class="container py-3">
+        <div class="row align-items-center">
+            <div class="col-md-2">
+                <h6 class="mb-0 text-warning">
+                    <i class="fas fa-bullhorn me-2"></i>Announcements
+                </h6>
+            </div>
+            <div class="col-md-10">
+                <div class="announcements-carousel">
+                    {% for announcement in announcements %}
+                    <div class="announcement-item">
+                        <strong>{{ announcement.title }}</strong>
+                        <span class="text-muted mx-2">•</span>
+                        {{ announcement.content|striptags|truncatewords:20 }}
+                        <a href="{% url 'announcements_list' %}" class="text-primary ms-2">Read more</a>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}

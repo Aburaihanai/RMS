@@ -1,0 +1,42 @@
+<footer class="bg-dark text-white py-5 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h5>
+                    {% if website_settings and website_settings.logo %}
+                        <img src="{{ website_settings.logo.url }}" alt="{{ website_settings.school_name }}" height="30" class="me-2">
+                    {% endif %}
+                    {% if website_settings %}{{ website_settings.school_name }}{% else %}School System{% endif %}
+                </h5>
+                <p class="text-muted">Empowering students through quality education and modern technology.</p>
+            </div>
+            <div class="col-md-4">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="{% url 'home' %}#home" class="text-muted text-decoration-none">Home</a></li>
+                    <li><a href="{% url 'home' %}#about" class="text-muted text-decoration-none">About</a></li>
+                    <li><a href="{% url 'home' %}#gallery" class="text-muted text-decoration-none">Gallery</a></li>
+                    <li><a href="{% url 'home' %}#contact" class="text-muted text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4">
+                <h5>Contact Info</h5>
+                <ul class="list-unstyled text-muted">
+                    {% if website_settings %}
+                        <li><i class="fas fa-envelope me-2"></i>{{ website_settings.contact_email }}</li>
+                        <li><i class="fas fa-phone me-2"></i>{{ website_settings.contact_phone }}</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i>{{ website_settings.address }}</li>
+                    {% else %}
+                        <li><i class="fas fa-envelope me-2"></i>contact@school.edu</li>
+                        <li><i class="fas fa-phone me-2"></i>+1 234 567 8900</li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i>123 School Street</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+        <hr class="my-4">
+        <div class="text-center text-muted">
+            <p>&copy; 2024 {% if website_settings %}{{ website_settings.school_name }}{% else %}School Management System{% endif %}. All rights reserved.</p>
+        </div>
+    </div>
+</footer>

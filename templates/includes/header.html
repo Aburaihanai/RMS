@@ -1,0 +1,62 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: var(--secondary-color);">
+    <div class="container">
+        <a class="navbar-brand" href="{% url 'home' %}">
+            {% if website_settings and website_settings.logo %}
+                <img src="{{ website_settings.logo.url }}" alt="{{ website_settings.school_name }}" height="40">
+            {% else %}
+                <i class="fas fa-graduation-cap"></i>
+                {% if website_settings %}{{ website_settings.school_name }}{% else %}School System{% endif %}
+            {% endif %}
+        </a>
+        
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}#home">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'all_galleries' %}">Gallery</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'announcements_list' %}">Announcements</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                </li>
+                
+                {% if user.is_authenticated %}
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                        <i class="fas fa-user me-1"></i>{{ user.username }}
+                    </a>
+                    <ul class="dropdown-menu">
+                        <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                        
+                        {% if user.is_staff %}
+                        <li><a class="dropdown-item" href="{% url 'cms_dashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>CMS Dashboard</a></li>
+                        <li><a class="dropdown-item" href="/admin/"><i class="fas fa-cog me-2"></i>Admin Panel</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        {% endif %}
+                        
+                        <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                    </ul>
+                </li>
+                {% else %}
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'login' %}">Login</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link btn btn-primary text-white ms-2" href="{% url 'register' %}">Register</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

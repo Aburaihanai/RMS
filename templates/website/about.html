@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About - {{ website_settings.school_name }}{% endblock %}
+
+{% block content %}
+<section class="section-padding">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="text-center mb-5">
+                    <h1 class="section-title">About Our School</h1>
+                    <p class="lead text-muted">Learn more about our mission, values, and commitment to excellence</p>
+                </div>
+
+                {% if about_content %}
+                    {% for content in about_content %}
+                    <div class="content-block mb-5 fade-in">
+                        <h2 class="mb-4">{{ content.title }}</h2>
+                        <div class="content-body">
+                            {{ content.content|safe }}
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                <div class="text-center text-muted">
+                    <p>About content is being prepared. Please check back later.</p>
+                </div>
+                {% endif %}
+
+                <!-- School Statistics -->
+                <div class="row mt-5 text-center">
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <h3 class="counter text-primary" data-target="25">0</h3>
+                            <p class="text-muted">Years of Excellence</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <h3 class="counter text-primary" data-target="1500">0</h3>
+                            <p class="text-muted">Students</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <h3 class="counter text-primary" data-target="85">0</h3>
+                            <p class="text-muted">Qualified Teachers</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-4">
+                        <div class="stat-card">
+                            <h3 class="counter text-primary" data-target="98">0</h3>
+                            <p class="text-muted">Success Rate</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
