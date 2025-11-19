@@ -12,6 +12,7 @@ DEBUG = os.getenv('DEBUG', 'True') == 'True'
 
 ALLOWED_HOSTS = []
 
+# srm_system/settings/base.py (update INSTALLED_APPS)
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -23,14 +24,15 @@ INSTALLED_APPS = [
     # Third party apps
     'crispy_forms',
     'crispy_bootstrap5',
-    'ckeditor',
-    'ckeditor_uploader',
-    'django_cleanup',
-    
+    'import_export',
     
     # Local apps
     'apps.website',
     'apps.accounts',
+    'apps.core',
+    'apps.academic',
+    'apps.assessment',
+    'apps.results',
 ]
 
 CKEDITOR_UPLOAD_PATH = "ckeditor_uploads/"

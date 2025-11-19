@@ -1,6 +1,6 @@
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top" style="background-color: var(--secondary-color);">
     <div class="container">
-        <a class="navbar-brand" href="{% url 'home' %}">
+        <a class="navbar-brand" href="{% url 'website:home' %}">
             {% if website_settings and website_settings.logo %}
                 <img src="{{ website_settings.logo.url }}" alt="{{ website_settings.school_name }}" height="40">
             {% else %}
@@ -16,19 +16,19 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'home' %}#home">Home</a>
+                    <a class="nav-link" href="{% url 'website:home' %}#home">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'about' %}">About</a>
+                    <a class="nav-link" href="{% url 'website:about' %}">About</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'all_galleries' %}">Gallery</a>
+                    <a class="nav-link" href="{% url 'website:all_galleries' %}">Gallery</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'announcements_list' %}">Announcements</a>
+                    <a class="nav-link" href="{% url 'website:announcements_list' %}">Announcements</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'contact' %}">Contact</a>
+                    <a class="nav-link" href="{% url 'website:contact' %}">Contact</a>
                 </li>
                 
                 {% if user.is_authenticated %}
@@ -37,23 +37,23 @@
                         <i class="fas fa-user me-1"></i>{{ user.username }}
                     </a>
                     <ul class="dropdown-menu">
-                        <li><a class="dropdown-item" href="{% url 'profile' %}"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
+                        <li><a class="dropdown-item" href="{% url 'accounts:profile' %}"><i class="fas fa-user-circle me-2"></i>Profile</a></li>
                         
                         {% if user.is_staff %}
-                        <li><a class="dropdown-item" href="{% url 'cms_dashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>CMS Dashboard</a></li>
+                        <li><a class="dropdown-item" href="{% url 'website:cms_dashboard' %}"><i class="fas fa-tachometer-alt me-2"></i>CMS Dashboard</a></li>
                         <li><a class="dropdown-item" href="/admin/"><i class="fas fa-cog me-2"></i>Admin Panel</a></li>
                         <li><hr class="dropdown-divider"></li>
                         {% endif %}
                         
-                        <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                        <li><a class="dropdown-item" href="{% url 'accounts:logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
                     </ul>
                 </li>
                 {% else %}
                 <li class="nav-item">
-                    <a class="nav-link" href="{% url 'login' %}">Login</a>
+                    <a class="nav-link" href="{% url 'accounts:login' %}">Login</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link btn btn-primary text-white ms-2" href="{% url 'register' %}">Register</a>
+                    <a class="nav-link btn btn-primary text-white ms-2" href="{% url 'accounts:register' %}">Register</a>
                 </li>
                 {% endif %}
             </ul>

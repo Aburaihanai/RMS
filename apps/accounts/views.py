@@ -13,7 +13,7 @@ def register_view(request):
             user = form.save()
             login(request, user)
             messages.success(request, 'Registration successful! Welcome to our system.')
-            return redirect('home')
+            return redirect('website:home')
     else:
         form = CustomUserCreationForm()
     
@@ -34,9 +34,9 @@ def login_view(request):
                 if user.role == 'admin':
                     return redirect('/admin/')
                 elif user.must_change_password:
-                    return redirect('password_change')
+                    return redirect('accounts:password_change')
                 else:
-                    return redirect('home')
+                    return redirect('website:home')
     else:
         form = CustomAuthenticationForm()
     
@@ -51,7 +51,7 @@ def profile_view(request):
         if form.is_valid():
             form.save()
             messages.success(request, 'Profile updated successfully!')
-            return redirect('profile')
+            return redirect('accounts:profile')
     else:
         form = UserProfileForm(instance=profile)
     

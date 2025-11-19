@@ -8,6 +8,9 @@ urlpatterns = [
     path('ckeditor/', include('ckeditor_uploader.urls')),
     path('', include('apps.website.urls')),
     path('accounts/', include('apps.accounts.urls')),
+    path('academic/', include('apps.academic.urls', namespace='academic')),
+    #path('assessment/', include('apps.assessment.urls', namespace='assessment')),
+    #path('results/', include('apps.results.urls', namespace='results')),
 ]
 
 if settings.DEBUG:

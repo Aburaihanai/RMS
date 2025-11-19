@@ -1,0 +1,88 @@
+<!-- templates/academic/admin/school_manage.html -->
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}School Management - SRMS{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-school me-2"></i>School Management
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            {% if school %}
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card mb-4">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Basic Information</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <p><strong>School Name:</strong> {{ school.name }}</p>
+                                                <p><strong>School Code:</strong> {{ school.code }}</p>
+                                                <p><strong>Principal:</strong> {{ school.principal_name }}</p>
+                                                <p><strong>Established:</strong> {{ school.established_year }}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card mb-4">
+                                            <div class="card-header">
+                                                <h6 class="mb-0">Contact Information</h6>
+                                            </div>
+                                            <div class="card-body">
+                                                <p><strong>Address:</strong> {{ school.address }}</p>
+                                                <p><strong>Phone:</strong> {{ school.phone }}</p>
+                                                <p><strong>Email:</strong> {{ school.email }}</p>
+                                                <p><strong>Status:</strong> 
+                                                    {% if school.is_active %}
+                                                        <span class="badge bg-success">Active</span>
+                                                    {% else %}
+                                                        <span class="badge bg-danger">Inactive</span>
+                                                    {% endif %}
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="alert alert-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    No school information configured. Please set up your school first.
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h6 class="mb-0">Quick Actions</h6>
+                                </div>
+                                <div class="card-body">
+                                    <div class="d-grid gap-2">
+                                        <a href="{% url 'admin:academic_school_add' %}" class="btn btn-primary">
+                                            <i class="fas fa-plus me-2"></i>Add School
+                                        </a>
+                                        <a href="{% url 'admin:academic_school_changelist' %}" class="btn btn-outline-primary">
+                                            <i class="fas fa-edit me-2"></i>Edit School
+                                        </a>
+                                        <a href="{% url 'academic:setup_wizard' %}" class="btn btn-outline-info">
+                                            <i class="fas fa-magic me-2"></i>Setup Wizard
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

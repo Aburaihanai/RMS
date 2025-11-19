@@ -2,6 +2,8 @@ from django.urls import path
 from . import views
 from .cms_views import cms_dashboard
 
+app_name = 'website'
+
 urlpatterns = [
     path('', views.home, name='home'),
     path('about/', views.about, name='about'),

@@ -36,7 +36,7 @@
                                     Remember me
                                 </label>
                             </div>
-                            <a href="{% url 'password_reset' %}" class="text-primary">Forgot password?</a>
+                            <a href="{% url 'accounts:password_reset' %}" class="text-primary">Forgot password?</a>
                         </div>
 
                         <button type="submit" class="btn btn-primary w-100 auth-btn">
@@ -51,7 +51,7 @@
                     <div class="auth-footer text-center mt-4">
                         <p class="text-muted">
                             Don't have an account? 
-                            <a href="{% url 'register' %}" class="text-primary">Sign up here</a>
+                            <a href="{% url 'accounts:register' %}" class="text-primary">Sign up here</a>
                         </p>
                     </div>
                 </div>

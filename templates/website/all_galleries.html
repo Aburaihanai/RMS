@@ -36,7 +36,7 @@
                         <p class="card-text">{{ gallery.description|truncatewords:20 }}</p>
                     </div>
                     <div class="card-footer bg-transparent">
-                        <a href="{% url 'gallery_detail' gallery.id %}" class="btn btn-primary w-100">
+                        <a href="{% url 'website:gallery_detail' gallery.id %}" class="btn btn-primary w-100">
                             View Gallery
                         </a>
                     </div>
